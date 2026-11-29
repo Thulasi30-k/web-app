@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GoBus — Premium Bus Booking</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Ambient background blobs -->
+  <div class="bg-blobs">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <!-- ===== HEADER ===== -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#" class="logo">
+        <span class="logo-mark">🚌</span>
+        <span class="logo-text">Go<span>Bus</span></span>
+      </a>
+      <nav class="nav">
+        <a href="#search" class="nav-link active">Search</a>
+        <a href="#buses" class="nav-link">Buses</a>
+        <a href="#my-bookings" class="nav-link">My Trips</a>
+      </nav>
+      <button class="avatar-btn" title="Profile">A</button>
+    </div>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="search">
+    <div class="container">
+      <div class="hero-content">
+        <span class="pill">✨ Trusted by 2M+ travelers</span>
+        <h1>
+          Travel smarter.<br />
+          <span class="gradient-text">Book your bus</span> in seconds.
+        </h1>
+        <p class="hero-sub">
+          Compare top operators, pick your perfect seat, and ride in comfort — all in one place.
+        </p>
+      </div>
+
+      <!-- Search card -->
+      <form class="search-card glass" id="search-form">
+        <div class="search-field">
+          <label>From</label>
+          <div class="input-wrap">
+            <span class="input-icon">📍</span>
+            <input type="text" id="from" placeholder="Mumbai" required />
+          </div>
+        </div>
+        <div class="swap-btn" title="Swap">⇄</div>
+        <div class="search-field">
+          <label>To</label>
+          <div class="input-wrap">
+            <span class="input-icon">🎯</span>
+            <input type="text" id="to" placeholder="Pune" required />
+          </div>
+        </div>
+        <div class="search-field">
+          <label>Date</label>
+          <div class="input-wrap">
+            <span class="input-icon">📅</span>
+            <input type="date" id="date" required />
+          </div>
+        </div>
+        <button type="submit" class="btn btn-glow">
+          <span>Search Buses</span>
+          <span class="btn-arrow">→</span>
+        </button>
+      </form>
+
+      <!-- Trust strip -->
+      <div class="trust-strip">
+        <div><strong>1,200+</strong> Routes</div>
+        <div class="dot"></div>
+        <div><strong>500+</strong> Operators</div>
+        <div class="dot"></div>
+        <div><strong>4.8★</strong> Rating</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== BUS RESULTS ===== -->
+  <section class="results container" id="buses">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title" id="results-title">Available Buses</h2>
+        <p class="section-sub" id="results-sub">Pick a bus to see seat availability</p>
+      </div>
+    </div>
+
+    <div id="bus-list" class="bus-list"><!-- JS --></div>
+  </section>
+
+  <!-- ===== SEAT MODAL ===== -->
+  <div class="modal-overlay" id="seat-modal">
+    <div class="modal glass-strong">
+      <div class="modal-header">
+        <div>
+          <h3 id="modal-bus-name">Select Seats</h3>
+          <p id="modal-bus-sub" class="modal-sub"></p>
+        </div>
+        <button class="close-btn" id="close-seat-modal">&times;</button>
+      </div>
+
+      <div class="legend">
+        <span><span class="seat-dot available"></span>Available</span>
+        <span><span class="seat-dot selected"></span>Selected</span>
+        <span><span class="seat-dot booked"></span>Booked</span>
+      </div>
+
+      <div class="bus-frame">
+        <div class="driver">
+          <span class="wheel">◉</span>
+          <span class="driver-label">Driver</span>
+        </div>
+        <div class="seat-grid" id="seat-grid"><!-- JS --></div>
+      </div>
+
+      <div class="modal-footer">
+        <div class="summary">
+          <div class="summary-line">
+            <span class="muted">Seats</span>
+            <strong><span id="selected-count">0</span></strong>
+          </div>
+          <div class="summary-line total">
+            <span class="muted">Total</span>
+            <strong>₹<span id="total-price">0</span></strong>
+          </div>
+        </div>
+        <button class="btn btn-glow" id="confirm-btn" disabled>
+          <span>Confirm Booking</span>
+          <span class="btn-arrow">→</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== CONFIRMATION MODAL ===== -->
+  <div class="modal-overlay" id="confirm-modal">
+    <div class="modal modal-small glass-strong">
+      <div class="success-ring">
+        <span>✓</span>
+      </div>
+      <h3 class="confirm-title">Booking Confirmed!</h3>
+      <p class="confirm-sub">Your ticket is on its way to your inbox.</p>
+      <div class="ticket" id="confirm-details"></div>
+      <button class="btn btn-glow full" id="done-btn">
+        <span>Done</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ===== MY BOOKINGS ===== -->
+  <section class="container my-bookings" id="my-bookings">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title">My Trips</h2>
+        <p class="section-sub">Manage your upcoming journeys</p>
+      </div>
+    </div>
+    <div id="bookings-list" class="bookings-list">
+      <div class="empty-state">
+        <div class="empty-icon">🎫</div>
+        <p>No trips yet. Book your first ride above!</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="logo">
+        <span class="logo-mark">🚌</span>
+        <span class="logo-text">Go<span>Bus</span></span>
+      </div>
+      <p>© 2025 GoBus. Crafted with care.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
