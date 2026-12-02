@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Savory Bistro · A Taste of Elegance</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Inter:wght@300..700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="bg-orb bg-orb-1"></div>
+    <div class="bg-orb bg-orb-2"></div>
+
+    <!-- ══════ HEADER ══════ -->
+    <header class="site-header">
+        <nav class="nav">
+            <a href="#" class="brand">
+                <span class="brand-mark">✦</span>
+                <span class="brand-text">Savory<em>Bistro</em></span>
+            </a>
+            <div class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#tables">Tables</a>
+                <a href="#book">Reserve</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- ══════ HERO ══════ -->
+    <section id="home" class="hero">
+        <div class="hero-text">
+            <span class="eyebrow">✦ Fine Dining · Est. 2012 ✦</span>
+            <h1 class="hero-title">A Taste of <em>Elegance</em></h1>
+            <p class="hero-lede">
+                Handcrafted cuisine, curated ambiance, and moments worth savoring.
+                Reserve your table and let us take care of the rest.
+            </p>
+            <div class="hero-actions">
+                <a href="#book" class="btn btn-primary">Reserve a Table <span>→</span></a>
+                <a href="#tables" class="btn btn-ghost">Explore Seating</a>
+            </div>
+            <div class="hero-meta">
+                <div class="meta-item"><strong>4.9★</strong><span>2,400+ reviews</span></div>
+                <div class="meta-item"><strong>12</strong><span>Seatings daily</span></div>
+                <div class="meta-item"><strong>6</strong><span>Distinct tables</span></div>
+            </div>
+        </div>
+
+        <div class="hero-visual">
+            <div class="hero-img-main">
+                <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=900&q=85" alt="Fine dining interior" loading="eager">
+            </div>
+            <div class="hero-img-small hero-img-small-1">
+                <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400&q=80" alt="Gourmet dish" loading="eager">
+            </div>
+            <div class="hero-img-small hero-img-small-2">
+                <img src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=400&q=80" alt="Wine glasses" loading="eager">
+            </div>
+            <div class="hero-badge">
+                <span class="stars">★★★★★</span>
+                <span>Michelin Recommended</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════ GALLERY STRIP ══════ -->
+    <section class="gallery-strip">
+        <div class="gallery-track">
+            <div class="gallery-item"><img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=500&q=80" alt="Dish" loading="lazy"></div>
+            <div class="gallery-item"><img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=500&q=80" alt="Dish" loading="lazy"></div>
+            <div class="gallery-item"><img src="https://images.unsplash.com/photo-1551782450-a2132b4ba21d?w=500&q=80" alt="Dish" loading="lazy"></div>
+            <div class="gallery-item"><img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=500&q=80" alt="Dish" loading="lazy"></div>
+            <div class="gallery-item"><img src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=500&q=80" alt="Dish" loading="lazy"></div>
+            <div class="gallery-item"><img src="https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?w=500&q=80" alt="Dish" loading="lazy"></div>
+        </div>
+    </section>
+
+    <!-- ══════ TABLES GRID ══════ -->
+    <section id="tables" class="section">
+        <div class="section-head">
+            <span class="eyebrow">Our Spaces</span>
+            <h2>Choose Your <em>Perfect</em> Table</h2>
+            <p>From intimate window seats to grand private rooms — every table is an experience.</p>
+        </div>
+
+        <div class="table-grid">
+            {% for tid, info in tables.items() %}
+            <article class="table-card">
+                <div class="table-img">
+                    <img src="{{ info.image }}" alt="Table {{ tid }}" loading="lazy">
+                    <span class="table-badge">{{ info.location }}</span>
+                </div>
+                <div class="table-body">
+                    <div class="table-head">
+                        <h3>{{ tid }}</h3>
+                        <span class="pill">Seats {{ info.capacity }}</span>
+                    </div>
+                    <p>Up to {{ info.capacity }} guests · {{ info.location }} view</p>
+                    <a href="#book" class="table-cta" data-table="{{ tid }}">Reserve this table →</a>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- ══════ EXPERIENCE SPLIT ══════ -->
+    <section class="section experience">
+        <div class="experience-img">
+            <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=900&q=85" alt="Restaurant ambiance" loading="lazy">
+        </div>
+        <div class="experience-text">
+            <span class="eyebrow">The Experience</span>
+            <h2>More Than a <em>Meal</em></h2>
+            <p class="experience-lede">
+                Every visit is a curated journey — from the first pour to the final bite.
+                Our chefs blend classical technique with seasonal creativity.
+            </p>
+            <ul class="experience-list">
+                <li><span class="exp-icon">🍷</span><div><strong>Curated Wine Pairings</strong><p>Sommelier-selected glasses for every course.</p></div></li>
+                <li><span class="exp-icon">🌿</span><div><strong>Farm-to-Table</strong><p>Locally sourced, prepared fresh daily.</p></div></li>
+                <li><span class="exp-icon">✨</span><div><strong>Personal Service</strong><p>We remember your name and preferences.</p></div></li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- ══════ CHEF QUOTE ══════ -->
+    <section class="section quote-section">
+        <div class="quote-card">
+            <div class="quote-img">
+                <img src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=600&q=85" alt="Chef" loading="lazy">
+            </div>
+            <div class="quote-text">
+                <span class="quote-mark">"</span>
+                <p>Cooking is not just about ingredients — it's about the memory you leave on someone's palate. We craft each dish as if it were our last.</p>
+                <div class="quote-author">
+                    <strong>Chef Marco Rossi</strong>
+                    <span>Executive Chef · 20 years experience</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════ BOOKING FORM ══════ -->
+    <section id="book" class="section book-section">
+        <div class="section-head">
+            <span class="eyebrow">Reservation</span>
+            <h2>Reserve Your <em>Table</em></h2>
+            <p>Fill in the details below and we'll have everything ready.</p>
+        </div>
+
+        <!-- Flash messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-stack">
+                    {% for category, message in messages %}
+                    <div class="flash flash-{{ category }}">
+                        <span>{{ '✕' if category == 'error' else '✓' }}</span>
+                        {{ message }}
+                    </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        {% if booking %}
+        <!-- ═══ SUCCESS CARD ═══ -->
+        <div class="success-card">
+            <div class="success-check">
+                <svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="25" fill="none" class="check-circle"/><path fill="none" d="M14 27l8 8 16-16" class="check-mark"/></svg>
+            </div>
+            <h2>Reservation <em>Confirmed</em></h2>
+            <p class="success-sub">We can't wait to welcome you, {{ booking.name.split()[0] }}.</p>
+            <div class="success-ticket">
+                <div class="ticket-img">
+                    <img src="{{ booking.table_image }}" alt="{{ booking.table_id }}">
+                </div>
+                <div class="ticket-info">
+                    <div class="ticket-top">
+                        <div>
+                            <span class="ticket-label">Booking ID</span>
+                            <span class="ticket-id">{{ booking.id }}</span>
+                        </div>
+                        <span class="badge-confirmed">Confirmed</span>
+                    </div>
+                    <div class="ticket-grid">
+                        <div><span>Date</span><strong>{{ booking.date }}</strong></div>
+                        <div><span>Time</span><strong>{{ booking.time }}</strong></div>
+                        <div><span>Guests</span><strong>{{ booking.guests }}</strong></div>
+                        <div><span>Table</span><strong>{{ booking.table_id }} · {{ booking.table_location }}</strong></div>
+                    </div>
+                    {% if booking.special_request %}
+                    <div class="ticket-note">📝 {{ booking.special_request }}</div>
+                    {% endif %}
+                </div>
+            </div>
+            <a href="{{ url_for('index') }}" class="btn btn-primary">Book Another Table</a>
+        </div>
+        {% else %}
+        <!-- ═══ BOOKING FORM ═══ -->
+        <div class="book-layout">
+            <div class="book-aside">
+                <img src="https://images.unsplash.com/photo-1592861956120-e524fc739696?w=800&q=85" alt="Table setting" loading="lazy">
+                <div class="aside-card">
+                    <h3>Reserve with confidence</h3>
+                    <ul>
+                        <li><span>✓</span> Instant confirmation</li>
+                        <li><span>✓</span> Free cancellation (2h prior)</li>
+                        <li><span>✓</span> No credit card required</li>
+                        <li><span>✓</span> Special requests welcome</li>
+                    </ul>
+                </div>
+            </div>
+
+            <form method="POST" action="{{ url_for('index') }}#book" class="book-form">
+                <div class="form-step"><span class="step-num">01</span> Personal Details</div>
+                <div class="form-grid">
+                    <div class="field">
+                        <label>Full Name *</label>
+                        <input type="text" name="name" placeholder="Jane Doe" value="{{ form.name or '' }}" required>
+                    </div>
+                    <div class="field">
+                        <label>Email *</label>
+                        <input type="email" name="email" placeholder="jane@example.com" value="{{ form.email or '' }}" required>
+                    </div>
+                    <div class="field full">
+                        <label>Phone *</label>
+                        <input type="tel" name="phone" placeholder="+1 (555) 000-0000" value="{{ form.phone or '' }}" required>
+                    </div>
+                </div>
+
+                <div class="form-step"><span class="step-num">02</span> Booking Details</div>
+                <div class="form-grid">
+                    <div class="field">
+                        <label>Date *</label>
+                        <input type="date" name="date" id="date" value="{{ form.date or '' }}" required>
+                    </div>
+                    <div class="field">
+                        <label>Time *</label>
+                        <select name="time" required>
+                            <option value="">Select time</option>
+                            {% for slot in time_slots %}
+                            <option value="{{ slot }}" {% if form.time == slot %}selected{% endif %}>{{ slot }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label>Guests *</label>
+                        <input type="number" name="guests" min="1" max="8" value="{{ form.guests or 2 }}" required>
+                    </div>
+                    <div class="field">
+                        <label>Table *</label>
+                        <select name="table_id" id="table-select" required>
+                            <option value="">Select a table</option>
+                            {% for tid, info in tables.items() %}
+                            <option value="{{ tid }}" {% if form.table_id == tid %}selected{% endif %}>
+                                {{ tid }} — Seats {{ info.capacity }} · {{ info.location }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="field full">
+                        <label>Special Requests <span class="muted">(optional)</span></label>
+                        <textarea name="special_request" rows="3" placeholder="Allergies, birthdays, accessibility…">{{ form.special_request or '' }}</textarea>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block">Confirm Reservation →</button>
+            </form>
+        </div>
+        {% endif %}
+    </section>
+
+    <!-- ══════ FOOTER ══════ -->
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-brand">✦ Savory Bistro</div>
+            <p>123 Gourmet Lane · (555) 123-4567 · hello@savorybistro.com</p>
+            <p class="footer-copy">© 2024 Savory Bistro — Crafted with care</p>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
